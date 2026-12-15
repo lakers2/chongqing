@@ -1,0 +1,720 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>纸上重庆 · 山城立体志</title><meta name="theme-color" content="#f0e5ce"><meta name="description" content="一本可翻阅、可走近、可聆听的重庆立体书。四卷，三十七页，一百一十一处风物。"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ac3925' rx='5'/%3E%3Cpath stroke='%23ffedbb' stroke-width='2' fill='none' d='M5 30h30M9 27V16M30 27V16M4 17Q16 14 20 7Q24 14 36 17ZM11 22h17M17 22v8M23 22v8'/%3E%3C/svg%3E"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="纸上重庆 · 山城立体志">
+<meta property="og:description" content="翻开一本立体书，听见两江，走进重庆 37 个区县的 111 处风物。">
+<meta property="og:image" content="https://lakers2.github.io/chongqing/assets/cover-a759cddde259.jpg">
+<meta property="og:image:alt" content="渝中半岛的纸雕、单轨和江面跃然书页之上">
+<meta property="og:image:width" content="2920"><meta property="og:image:height" content="1824">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lakers2.github.io/chongqing/"><meta property="og:url" content="https://lakers2.github.io/chongqing/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="assets/ink-825ecfb64246.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/song-6b9e3427bf34.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="script" href="assets/book-c55febeb1d0e.js">
+<style>
+@font-face{font-family:Ink;src:url("assets/ink-825ecfb64246.woff2")}
+@font-face{font-family:Song;src:url("assets/song-6b9e3427bf34.woff2")}
+*{box-sizing:border-box}body{margin:0;background:#efe3cc;overflow:hidden}canvas{display:block;width:100vw;height:100dvh}
+:root{
+ --ink:#352d26;--accent:#a83923;--soft:#776751;--hair:rgba(100,69,39,.31);--paper:#f8f0df;--glass:rgba(255,247,227,.94);--desk:235,225,207;--red:#ac3925;
+ --gutter:clamp(24px,3.83vw,88px);--edge:clamp(23px,4.08vh,65px);
+ --zh:Song,'Songti SC','SimSun',serif;--sans:'PingFang SC','Microsoft YaHei',Arial,sans-serif;--latin:Georgia,'Times New Roman',serif
+}
+body.night{--ink:#fff0d5;--soft:#deccb0;--accent:#ffab70;--hair:rgba(255,237,200,.39);--glass:rgba(41,49,63,.91);--desk:34,39,54}
+body,button,input{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button,input{background:transparent;border:0;padding:0;margin:0;font-size:inherit;letter-spacing:inherit}
+button{color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s,background .25s,border-color .25s,color .25s,transform .28s}
+button:disabled{cursor:default;opacity:.31}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+h1,h2,h3,p{margin:0;font-weight:normal}
+i,b,em{font-style:normal;font-weight:inherit}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.58;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex-shrink:0}
+.icons,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+body>canvas{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab;z-index:0}
+body.dragging>canvas{cursor:grabbing}
+header,footer,main{position:fixed;inset:0;pointer-events:none}
+button,input,dialog,a{pointer-events:auto}
+.mast,.dock{inset:auto var(--gutter);display:flex;align-items:center;justify-content:space-between;z-index:5}
+.mast{top:max(env(safe-area-inset-top),var(--edge))}
+.dock{bottom:max(env(safe-area-inset-bottom),var(--edge));height:50px}
+#brand{gap:13px;text-align:left}
+.seal{color:#fff3d6;background:#b63622;box-shadow:inset 0 0 0 1px #a93922;width:38px;height:41px;transform:rotate(-2.6deg);display:grid;place-items:center;border-radius:5px 2px 5px 3px;position:relative}
+.seal span{font:30px/1 Ink,serif;display:block;transform:scale(.95,1.04);padding-bottom:1px}
+.seal:after{position:absolute;content:'';inset:2.4px;border:1px solid #fff0cf;border-radius:3px 2px 3px 2px;opacity:.9}
+.logotype{font:26px/1 var(--zh);letter-spacing:.15em;display:flex;flex-direction:column;align-items:stretch}
+.logotype small{font:10px/1.05 var(--latin);letter-spacing:.49em;text-align:center;margin-top:8px}
+.tools,.utilities{display:flex;align-items:center;gap:clamp(6px,1.09vw,28px)}
+.ic{width:38px;height:42px;border-radius:50%}
+.tools .ic svg{width:23px;height:23px}
+.ic[aria-pressed=true]:not(#night){color:var(--accent)}
+#audio.is-on svg{animation:breathe 2.6s infinite ease-in-out}
+@keyframes breathe{50%{transform:scaleY(.79)}}
+.sep,.chapter i{width:1px;height:19px;display:inline-block;background:var(--hair);margin:0 7px}
+.textbtn{gap:10px;letter-spacing:.125em;font-size:15px;line-height:1.2;min-height:40px}
+#catalog{font:17px/1 var(--zh);letter-spacing:.146em;gap:11px}
+#catalog svg{width:20px}
+.circle{width:45px;height:45px;flex:none;border:1px solid var(--hair);border-radius:50%;display:inline-grid;place-items:center}
+.circle svg{width:20px;height:20px}
+.chapter,.utilities,#pager,#count,#intro{display:flex;align-items:center}
+#intro{gap:11px;font:15px/1.32 var(--zh);letter-spacing:.105em;min-height:45px}
+#intro>svg:first-child{width:20px}
+#intro .arr{height:15px;width:15px;margin-left:-6px;opacity:.69}
+#ch-num{font-size:14px}
+#intro i{height:15px;margin:0 2px}
+#pager{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(18px,2vw,37px)}
+#count{font:18px/1 var(--latin);font-variant-numeric:tabular-nums;letter-spacing:.072em;gap:17px;min-height:41px}
+#page-no{font-size:24px;min-width:30px;text-align:right;color:var(--accent)}
+#total{color:var(--soft);font-size:17px}
+.range{width:clamp(84px,10.21vw,208px);height:36px;position:relative;display:flex;align-items:center;pointer-events:auto}
+.range:before,.range b{height:1px;background:var(--hair);position:absolute;inset:auto 0;content:''}
+.range b{background:var(--accent);width:var(--t,0%);transition:width .4s ease}
+.range b:after{content:'';position:absolute;top:-2.5px;right:-3px;width:6px;height:6px;background:var(--accent);transform:rotate(45deg)}
+.range input{width:100%;height:100%;cursor:pointer;opacity:0;appearance:none}
+.range:focus-within:before{box-shadow:0 0 0 2px var(--hair)}
+#preview{position:absolute;left:50%;bottom:37px;font:13px var(--zh);padding:6px 14px;transform:translateX(-50%);color:var(--ink);background:var(--glass);border:1px solid var(--hair);border-radius:2px;white-space:nowrap;visibility:hidden}
+.range.seeking #preview{visibility:visible}
+#tour{font:15px/1 var(--zh);letter-spacing:.11em;gap:9px}
+#tour i{display:grid;place-items:center;width:24px;height:24px;border:1.4px solid currentColor;border-radius:50%;position:relative}
+#tour svg{height:18px;width:18px}
+#tour[aria-pressed=true]{color:var(--accent)}
+#tour[aria-pressed=true] i:after{content:'';position:absolute;inset:-6px;border:1px solid var(--accent);border-left-color:transparent;border-radius:50%;animation:around 4s linear infinite}
+@keyframes around{to{transform:rotate(1turn)}}
+#help{margin-right:-8px;margin-left:4px}
+#help svg{width:24px;height:24px;stroke-width:1.4}
+#pins{position:absolute;inset:0;z-index:2}
+.mark{position:absolute;left:0;top:0;display:flex;justify-content:center;flex-direction:column;align-items:center;transform:translate3d(calc(var(--x) - 50%),calc(var(--y) - 100% + 8px),0);font:14px/1 var(--zh);color:var(--ink);white-space:nowrap;letter-spacing:.07em;cursor:pointer;transition:opacity .26s}
+.mark .tag{background:var(--glass);padding:8px 13px 8px 14px;border:1px solid rgba(128,83,34,.24);box-shadow:0 2px 7px #41220419;border-radius:22px;transition:background .2s,transform .26s ease,color .24s}
+.mark .line{height:var(--lead,24px);width:1px;background:linear-gradient(0deg,#faf1c7,#c29d60);box-shadow:0 0 1px #372c1c88}
+.mark .spark{width:14px;height:14px;display:block;position:relative;border-radius:50%;background:#bc4023;border:2.6px solid #fff8e8;box-shadow:0 1px 4px #39241488}
+.mark .spark:after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1.2px solid #fff2c7;animation:beacon 3.9s infinite both;animation-delay:var(--delay)}
+@keyframes beacon{0%{transform:scale(.51);opacity:0}18%{opacity:.83}68%,100%{opacity:0;transform:scale(1.38)}}
+.mark:is(:focus-visible,:hover) .tag{background:var(--red);color:var(--paper);transform:translateY(-2px)}
+.mark:is(:focus-visible,:hover) .spark{background:#fabb54}
+#pins,#pager,#detail,#portrait,#cover,#reset,.utilities,.chapter,.mast,.dock{transition:opacity .48s,visibility .48s,transform .48s}
+body:not(.ready) #pins,body:not(.ready) #portrait,body:not(.ready):not(.detail):not(.touring) .dock,body:not(.is-cover) #cover,body:not(.detail) #detail,body:not(.moved) #reset,body.detail :is(.chapter,#pager),body.detail:not(.touring) .utilities,body.is-cover .dock,body.detail .utilities #help,body.dragging #pins,body.opening .mast,body.clean :is(.mast,.dock,main,#reset,#tip),body.seeking #pins{opacity:0;visibility:hidden;pointer-events:none}
+body.moved #pins{opacity:0;visibility:hidden}
+body.detail .dock{justify-content:flex-end}
+#detail{position:fixed;inset:0 auto 0 0;width:min(41vw,660px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:11vh 7% 9vh calc(var(--gutter) + 1vw)}
+#stage-shade{z-index:0;position:fixed;inset:0;background:linear-gradient(90deg,rgba(var(--desk),1) 5%,rgba(var(--desk),.967) 23%,rgba(var(--desk),.817) 32%,rgba(var(--desk),0) 50%),linear-gradient(180deg,rgba(var(--desk),.88),rgba(var(--desk),0) 20%);opacity:0;pointer-events:none;transition:opacity .55s}
+body.detail:not(.clean) #stage-shade{opacity:1}
+#overview{position:absolute;top:calc(var(--edge) + 88px);font:15px var(--zh);gap:11px}
+#overview svg{width:21px}
+#words{transition:transform .51s,opacity .36s}
+body:not(.detail) #words{transform:translateY(14px)}
+#words .detail-meta,.small-ch{color:var(--accent);font:14px var(--zh);letter-spacing:.186em;display:flex;align-items:center;gap:16px}
+.detail-meta b{height:1px;width:33px;background:var(--accent);opacity:.66}
+#seq{font:14px var(--latin);letter-spacing:.15em}
+#title{font:clamp(32px,3.57vw,70px)/1.34 var(--zh);letter-spacing:.06em;margin:17px 0 23px;text-wrap:balance}
+#title.long{font-size:clamp(26px,2.85vw,55px)}
+#copy{font:clamp(16px,1.205vw,23px)/2.04 var(--zh);letter-spacing:.045em;max-width:22em;text-align:justify;user-select:text;pointer-events:auto}
+#act,.primary{gap:13px;font:16px/1 var(--zh);letter-spacing:.118em;padding:16px 24px;color:#fff4e0;background:var(--red);border-radius:3px;box-shadow:0 5px 19px #58261717}
+#act{margin-top:clamp(21px,4.1vh,54px);position:relative;overflow:hidden}
+#act svg{width:15px;height:15px}
+#act.active svg{animation:around 3.8s linear infinite}
+#act:after{position:absolute;content:'';left:0;bottom:0;width:var(--done,0%);height:3px;background:#f1bf68}
+#localnav{display:flex;align-items:center;gap:16px;position:absolute;bottom:calc(var(--edge) + 1vh)}
+#localdots{display:flex}
+#localdots button{width:22px;height:38px}
+#localdots button:after{content:'';width:5px;height:5px;border:1px solid var(--accent);transform:rotate(45deg)}
+#localdots button[aria-current=true]:after{background:var(--accent)}
+#cover,#tip,#reset{position:fixed;left:50%;bottom:var(--edge);transform:translateX(-50%);z-index:5}
+#reset{font-size:14px;bottom:calc(var(--edge) + 64px);padding:11px 15px;gap:7px}
+#reset svg{height:16px;width:16px}
+#tip{pointer-events:none;border-radius:20px;background:rgba(49,44,34,.84);padding:10px 19px;font-size:13px;letter-spacing:.105em;opacity:0;transition:opacity .4s;bottom:calc(var(--edge) + 68px);color:white;white-space:nowrap}
+#tip.on{opacity:1}
+#loading{position:fixed;inset:0;z-index:12;background:#f2e7d2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .48s}
+#loading strong{font:27px var(--zh);letter-spacing:.224em;padding-left:.18em}
+#loading i{width:125px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);animation:loading 1.6s infinite ease-in-out}
+@keyframes loading{from{transform:scaleX(0)}to{transform:scaleX(1.2);opacity:0}}
+body.loaded #loading{opacity:0;pointer-events:none}
+#portrait{display:none}
+@media(hover:hover){
+ button:is(.ic,.textbtn,#intro,#brand,.entry,.index-item):hover{color:var(--accent)}
+ .circle:not(:disabled):hover{background:var(--red);color:#fff3df;border-color:var(--red)}
+ #act:hover,.primary:hover{background:#862918}
+ #brand:hover .seal{transform:rotate(-6deg)}
+}
+
+dialog{--ink:#30291f;--soft:#6e5e49;--accent:#ac3824;--hair:rgba(112,73,28,.23);padding:0;max-height:calc(100dvh - 62px);max-width:none;color:var(--ink);background:linear-gradient(110deg,#fcf6e9,#f6eddb);border:0;border-radius:5px;box-shadow:0 21px 85px #2a1a0a33;touch-action:pan-y;overscroll-behavior:contain;overflow:hidden}
+dialog::backdrop{background:rgba(38,28,18,.33);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+dialog[open]{display:flex;flex-direction:column;animation:arrive .32s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}}
+#modal{width:min(720px,90vw);padding:0 clamp(29px,4.1vw,68px)}
+#modal.index{width:min(1236px,93vw)}
+.modal-head,.modal-foot{display:flex;align-items:center;justify-content:space-between;flex:none}
+.modal-head{position:relative;padding:34px 0 23px;gap:22px;border-bottom:1px solid var(--hair)}
+#kicker{font:11px/1 var(--latin);color:var(--accent);letter-spacing:.28em;text-transform:uppercase}
+#modal-title{font:clamp(25px,2.187vw,40px)/1.34 var(--zh);letter-spacing:.12em;margin-top:6px}
+#close{align-self:flex-start;width:39px;height:39px}
+#searchline{min-height:41px;display:flex;align-items:center;gap:8px;margin-left:auto;border-bottom:1px solid var(--hair);align-self:flex-end;margin-right:37px}
+#searchline svg{color:var(--soft);height:18px;width:18px}
+#search{font-size:14px;width:170px;outline:none}
+#paper{padding:26px 0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;scrollbar-color:#c6a889 transparent}
+.index #paper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5.1%}
+dialog:not(.index) #searchline{display:none}
+.heading{font:20px var(--zh);letter-spacing:.107em;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.heading b{font:18px Ink;display:inline-grid;place-items:center;color:var(--accent);border:1px solid;border-radius:2px;width:24px;height:25px}
+.index-item{letter-spacing:.097em;justify-content:flex-start;width:100%;text-align:left;font:16px var(--zh);gap:12px;min-height:clamp(33px,4.19vh,50px)}
+.index-item[aria-current=true]{color:var(--accent)}
+.index-item[aria-current=true]:after{content:'';width:6px;height:6px;background:var(--accent);transform:rotate(45deg);margin-left:3px}
+.index-item i{font:13px var(--latin);color:var(--soft);letter-spacing:.09em;min-width:22px;text-align:center}
+.index-item:hover i,.index-item[aria-current=true] i{color:var(--accent)}
+.index-item span{font:12px/1.6 var(--sans);letter-spacing:.07em;color:var(--soft);margin-left:auto}
+.modal-foot{padding:17px 0 22px;font-size:13px;letter-spacing:.091em;border-top:1px solid var(--hair);color:var(--soft)}
+.modal-foot button{font-size:13px;gap:7px;letter-spacing:.07em}
+.modal-foot svg{width:18px;height:18px}
+#paper p{font:16px/2 var(--zh);letter-spacing:.057em;text-align:justify;color:#504333;user-select:text}
+#paper>.lead{margin:0 0 19px}
+#paper .section{font:19px/1.5 var(--zh);letter-spacing:.103em;color:var(--accent);margin:18px 0 10px}
+#paper .section:first-child{margin-top:0}
+#paper .note{font:14px/1.92 var(--sans);letter-spacing:.054em;color:var(--soft)}
+#paper .entry{width:100%;justify-content:flex-start;font:18px/1.6 var(--zh);min-height:59px;border-top:1px solid var(--hair);text-align:left;gap:17px;letter-spacing:.096em}
+.entry svg{width:20px;margin-left:auto}
+.entry span{font:15px var(--latin);color:var(--accent)}
+#paper .refs{margin:22px 0 1px}
+#paper a{font:13px/1.9 var(--sans);color:#924427;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding-right:17px}
+#paper a:hover{text-decoration:underline}
+#paper a svg{height:12px;width:12px}
+#paper>.empty{grid-column:1/-1;text-align:center;padding:41px 0}
+#paper>.quiet{font:14px var(--sans);color:var(--soft);margin:-9px 0 22px}
+#paper [hidden]{display:none}
+#paper .tocline{font-size:12px}
+#paper .action-link{color:var(--accent);margin:12px 18px 0 0;font-size:14px;letter-spacing:.04em}
+#paper .action-link svg{width:16px;margin-left:8px}
+
+
+@media(max-width:1120px) and (min-aspect-ratio: 39/40){
+ :root{--gutter:3.2vw;--edge:3.6vh}
+ #ch-num,#intro i{display:none}
+ #pager{gap:16px}
+ .range{width:9vw}
+ .tools{gap:5px}
+ #brand{gap:11px}
+ #overview{top:calc(var(--edge) + 62px)}
+ #title{font-size:31px}
+ #title.long{font-size:25px}
+ #copy{font-size:15px;line-height:1.82}
+ #detail{padding-right:5%}
+ #act{font-size:15px;padding:13px 18px}
+ .index #paper{gap:2%}
+}
+@media(max-aspect-ratio:39/40){
+ :root{--gutter:5.2vw;--edge:max(2.94dvh,13px)}
+ #brand{gap:10px}
+ .logotype{font-size:22px}
+ .logotype small{font-size:8px;letter-spacing:.52em;margin-top:6px}
+ .seal{width:32px;height:35px}
+ .seal span{font-size:24px}
+ .tools{gap:4px}
+ .tools .ic{width:34px}
+ .tools .ic svg{height:21px;width:21px}
+ .tools .sep{margin:0 6px}
+ .dock{height:43px}
+ .circle{width:40px;height:40px}
+ #intro i,#ch-num,#intro .arr,#help{display:none}
+ #intro{font-size:13px;gap:7px}
+ #tour{font-size:13px;gap:6px}
+ #tour i{width:21px;height:21px}
+ #pager{gap:12px}
+ #count{gap:10px}
+ #page-no{font-size:20px;min-width:22px}
+ #total{font-size:15px}
+ .range{width:9vw}
+ #detail{inset:auto 0 0;width:auto;height:max(35dvh,251px);align-items:stretch;justify-content:flex-start;padding:2.5vh var(--gutter) var(--edge)}
+ #stage-shade{background:linear-gradient(0deg,rgba(var(--desk),1) 19%,rgba(var(--desk),.96) 32%,rgba(var(--desk),0) 52%),linear-gradient(180deg,rgba(var(--desk),.97),rgba(var(--desk),0) 17%)}
+ #overview{position:fixed;top:calc(var(--edge) + 57px);background:var(--glass);padding:5px 13px;min-height:35px;font-size:14px;border-radius:25px}
+ #title,#title.long{font-size:clamp(23px,4.2dvh,36px);margin:12px 0}
+ #copy{font-size:clamp(14px,1.95dvh,18px);line-height:1.86;max-width:100%}
+ #localnav{left:auto;right:var(--gutter);bottom:var(--edge);gap:9px}
+ #localdots button{width:16px}
+ #act{position:fixed;left:var(--gutter);bottom:var(--edge);font-size:15px;padding:14px 16px}
+ .detail .utilities{position:fixed;right:var(--gutter);top:calc(var(--edge) + 57px);padding:0 12px;background:var(--glass);border-radius:22px}
+ .index #paper{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 6%}
+ .mark{font-size:13px}
+ .mark .tag{padding:7px 10px}
+ .mark .line{max-height:23px}
+ .mark .spark{height:11px;width:11px;border-width:2px}
+ .modal-head{padding-top:21px;flex-wrap:wrap;gap:14px}
+ .index .modal-head{padding-bottom:13px}
+ #searchline{order:3;flex-basis:100%;margin:0;min-height:36px}
+ #search{width:100%;font-size:16px}
+ #paper{padding:20px 0}
+ .heading{font-size:17px}
+ .index-item{font-size:15px;min-height:39px;letter-spacing:.044em}
+ .index-item span{display:none}
+ .modal-foot{padding:6px 0 9px}
+}
+@media(max-aspect-ratio: 3/4){
+ #portrait{display:block;position:absolute;top:calc(52% + 31.9vw);left:8vw;right:8vw;text-align:center}
+ #portrait h2{font:clamp(26px,3.65vh,38px)/1.3 var(--zh);letter-spacing:.173em;margin-bottom:1.24vh}
+ #portrait p{font:clamp(13px,1.76dvh,17px)/1.86 var(--zh);letter-spacing:.048em;color:var(--soft);text-align:center;text-wrap:pretty}
+ .small-ch{position:fixed;left:0;right:0;justify-content:center;top:calc(40dvh - 28vw);font-size:14px;letter-spacing:.27em}
+ .small-ch:before,.small-ch:after{content:'';height:1px;width:29px;background:var(--hair)}
+ .mark{font:13px var(--zh)}
+ .mark .line{max-height:19px}
+ #pager{gap:3.7vw}
+ #tour span,#ch-name{display:none}
+ #intro,#tour{width:38px}
+ #tour i{height:25px;width:25px}
+ #intro svg:first-child{height:25px;width:25px}
+ .range{width:16vw}
+ .tools .sep{margin:0 4px}
+ #catalog{font-size:15px;gap:5px}
+ #catalog svg{width:17px}
+ #fullscreen{display:none}
+ #reset{bottom:auto;top:calc(var(--edge) + 58px)}
+ body.moved #portrait{opacity:0}
+}
+@media(max-width:540px){
+ :root{--gutter:4.7vw}
+ #brand{gap:8px}
+ .logotype{font-size:20px;letter-spacing:.097em}
+ .logotype small{font-size:8px;letter-spacing:.398em}
+ .tools{gap:1px}
+ #title,#title.long{margin:9px 0}
+ .mark{font-size:12px;letter-spacing:.04em}
+ .mark .tag{padding:6px 9px}
+ .mark .spark{height:10px;width:10px}
+ #modal{max-height:92dvh;width:92vw!important;padding:0 5.3vw}
+ .heading{font-size:15px;gap:7px}
+ .index-item{font-size:14px;gap:5px}
+ .modal-head{gap:8px}
+ #modal-title{font-size:23px}
+ #legend{font-size:11px;letter-spacing:0}
+ .modal-foot button{font-size:12px}
+ #paper p{font-size:15px}
+ #tip{font-size:12px}
+}
+@media(max-aspect-ratio:39/40) and (min-aspect-ratio:3/4),(min-aspect-ratio:3/4) and (max-width:770px){
+ #portrait{display:none}
+ #tour span,#ch-name{display:none}
+}
+@media(max-aspect-ratio:39/40) and (max-height:729px){
+ #detail{height:245px;padding-top:9px}
+ #title,#title.long{font-size:24px;margin:6px 0}
+ #copy{font-size:14px;line-height:1.65}
+ .small-ch{top:calc(40vh - 27vw);font-size:13px}
+ #portrait{top:calc(50% + 32vw)}
+ #portrait p{font-size:13px;line-height:1.62}
+ #portrait h2{font-size:24px;margin:0 0 5px}
+ #stage-shade{background:linear-gradient(0deg,rgba(var(--desk),1) 34%,rgba(var(--desk),0) 58%),linear-gradient(180deg,rgba(var(--desk),.94),rgba(var(--desk),0) 21%)}
+}
+@media(max-height:645px) and (min-aspect-ratio:39/40){
+ :root{--edge:3.5vh}
+ #brand{gap:8px}
+ .logotype{font-size:19px}
+ .logotype small{font-size:7.5px;margin-top:5px}
+ .seal{width:28px;height:31px}
+ .seal span{font-size:22px}
+ .tools{gap:5px}
+ #intro,.textbtn,#tour{font-size:13px}
+ .ic{width:32px;height:36px}
+ .tools svg,.tools .ic svg,#help svg{height:18px;width:18px}
+ .dock{height:36px}
+ .circle,#close{height:34px;width:34px}
+ .range{width:10vw}
+ #page-no{font-size:20px}
+ #total{font-size:14px}
+ #catalog{font-size:14px;gap:6px}
+ .mark{font-size:12px}
+ .mark .tag{padding:5px 9px}
+ .mark .line{max-height:15px}
+ .mark .spark{width:10px;height:10px;border-width:2px}
+ #detail{padding-top:17vh;padding-bottom:12vh;padding-right:5%}
+ #overview{top:calc(var(--edge) + 39px);font-size:13px}
+ #words .detail-meta{font-size:12px}
+ #title,#title.long{font-size:25px;margin:8px 0}
+ #copy{font-size:14px;line-height:1.7}
+ #act{margin-top:16px;font-size:13px;padding:11px 14px}
+ .modal-head{padding:16px 0}
+ #paper{padding:16px 0}
+ .index #paper{gap:9px 15px}
+ .index-item{font-size:14px;gap:6px}
+ .heading{font-size:15px}
+ .heading b{font-size:15px;width:20px;height:20px}
+ .modal-foot{padding:3px 0}
+}
+@media(max-height:470px) and (min-aspect-ratio:39/40){
+ :root{--edge:2.9vh;--gutter:max(4.2vw,env(safe-area-inset-left))}
+ .utilities{gap:8px}
+ #intro span,#tour span,#intro i,#intro .arr{display:none}
+ #overview{top:calc(var(--edge) + 30px);font-size:12px}
+ #localnav{gap:6px}
+ #localnav button{width:27px;height:27px}
+ #localdots button{width:14px}
+ #detail{width:42vw;padding-bottom:12vh;padding-top:20vh;padding-right:4%}
+ #words .detail-meta{display:none}
+ #title,#title.long{font-size:21px;margin:6px 0}
+ #copy{font-size:12px;line-height:1.65}
+ #act{margin-top:10px;font-size:12px;padding:9px 12px}
+ #openbook{font-size:14px;padding:10px 19px}
+ .mark .line{max-height:8px}
+ .mark .tag{font-size:11px;padding:4px 7px}
+ #pager .circle{width:30px;height:30px}
+ #modal{max-height:94dvh}
+ #modal-title{font-size:22px}
+ .modal-head{padding:9px 0}
+ .modal-foot button{min-height:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Compact phone layouts, including landscape safe areas. */
+@media(max-width:356px) and (max-aspect-ratio:39/40){
+ #act{font-size:13px;padding:13px 10px;letter-spacing:.065em;gap:8px}
+ #localnav{gap:5px}
+ #localnav .circle{height:34px;width:34px}
+ #page-no{font-size:18px;min-width:21px}
+ #pager{gap:2.9vw}
+ #count{gap:7px}
+ .range{width:14vw}
+ .small-ch{top:calc(36vh - 27vw)}
+ .mark .tag{font-size:11px;padding:6px 7px}
+}
+@media(max-height:470px) and (min-aspect-ratio:39/40){
+ #overview{top:calc(var(--edge) + 41px);min-height:29px}
+ #detail{padding-top:23vh}
+ .detail .tools,.detail #brand{text-shadow:0 1px 4px rgba(var(--desk),.78)}
+}
+@media(max-height:352px) and (min-aspect-ratio:39/40){
+ #detail{padding-top:23vh;padding-bottom:13vh}
+ #title,#title.long{font-size:18px;margin:4px 0}
+ #copy{font-size:11.6px;line-height:1.53}
+ #act{margin-top:6px;padding:8px 11px}
+ #localnav{bottom:calc(var(--edge) + .8vh)}
+ #overview{top:calc(var(--edge) + 38px)}
+}
+
+</style></head><body><canvas aria-hidden="true"></canvas><svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.8 5.5-6.4 6.5 6.4 6.5"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.2 5.5 6.4 6.5-6.4 6.5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6.8-6.8L4 12l6.8 6.8"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+ <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M2.5 10v4m4-7v10m4-13v16m4-12v8m3-6 4.5 4m0-4-4.5 4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.73 3 9.12 9.12 0 1 0 20.8 14.1Z"/><path d="M17.4 3.5v5M15 6h4.8" stroke-width="1.25"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5.5h2m-2 6.5h2m-2 6.5h2m4-13h12M9 12h12M9 18.5h12"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+ <symbol id="i-glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15.1 15.1 5.6 5.6"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.1 9.1a2.94 2.94 0 0 1 5.84.17c0 2.45-2.94 2.21-2.94 4.27M12 17v.05"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-1.6-6.5-2.3-10-1.6v13.7c3.5-.7 7 0 10 1.6 3-1.6 6.5-2.3 10-1.6V4.4c-3.5-.7-7 0-10 1.6Zm0 0v13.5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m8.1 5.6 10.1 6.4L8.1 18.4Z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.8"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 6v6h6M4.5 12a8 8 0 1 1 2.3 5.7"/></symbol>
+ <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 1c-1.4 7.7-3.3 9.6-10.5 11 7.2 1.4 9.1 3.3 10.5 11 1.4-7.7 3.3-9.6 10.5-11C15.3 10.6 13.4 8.7 12 1Z" fill="currentColor"/></symbol>
+</svg>
+<div id="stage-shade" aria-hidden="true"></div>
+<header class="mast">
+ <button id="brand" title="回到封面" aria-label="纸上重庆，回到封面">
+  <span class="seal" aria-hidden="true"><span>渝</span></span>
+  <span class="logotype">纸上重庆<small>CHONGQING</small></span>
+ </button>
+ <nav class="tools" aria-label="展阅工具">
+  <button id="audio" class="ic" aria-label="开启声音" title="开启声音 · M"><svg><use href="#i-mute"/></svg></button>
+  <button id="night" class="ic" aria-label="切换夜景" title="切换夜景 · N"><svg><use href="#i-moon"/></svg></button>
+  <button id="fullscreen" class="ic" aria-label="进入全屏" title="进入全屏 · F"><svg><use href="#i-full"/></svg></button>
+  <i class="sep"></i>
+  <button id="catalog" class="textbtn" title="区县目录 · C" aria-haspopup="dialog"><svg><use href="#i-menu"/></svg>目录</button>
+ </nav>
+</header>
+<main id="experience" aria-label="重庆区县立体书">
+ <h1 class="sr">纸上重庆 · 山城立体志</h1>
+ <section id="pins" aria-label="本页三处风物"></section>
+ <section id="portrait" aria-label="本页简介">
+  <div class="small-ch"></div><h2></h2><p></p>
+ </section>
+ <section id="detail" aria-label="风物特写">
+  <button id="overview" class="textbtn"><svg><use href="#i-arrow"/></svg>返回全景</button>
+  <div id="words">
+   <div class="detail-meta"><span id="here"></span><b></b><span id="seq"></span></div>
+   <h2 id="title"></h2><p id="copy"></p>
+   <button id="act"><svg><use href="#i-flower"/></svg><span></span></button>
+  </div>
+  <nav id="localnav" aria-label="切换看点"><button id="localprev" class="circle" aria-label="上一处"><svg><use href="#i-left"/></svg></button><span id="localdots"></span><button id="localnext" class="circle" aria-label="下一处"><svg><use href="#i-right"/></svg></button></nav>
+ </section>
+ <div id="cover"><button class="primary" id="openbook">翻开重庆<svg><use href="#i-more"/></svg></button></div>
+</main>
+<footer class="dock">
+ <div class="chapter"><button id="intro" aria-label="阅读本页介绍" aria-haspopup="dialog" title="阅读本页介绍 · I"><svg><use href="#i-book"/></svg><span id="ch-num"></span><i></i><span id="ch-name"></span><svg class="arr"><use href="#i-right"/></svg></button></div>
+ <nav id="pager" aria-label="翻页">
+  <button class="circle" id="prev" aria-label="上一页" title="上一页 · ←"><svg><use href="#i-left"/></svg></button>
+  <div id="count"><span id="page-no">01</span><div class="range"><b></b><input type="range" min="1" max="37" step="1" value="1" id="scrub" aria-label="跳到指定页"><output id="preview"></output></div><span id="total">37</span></div>
+  <button class="circle" id="next" aria-label="下一页" title="下一页 · →"><svg><use href="#i-right"/></svg></button>
+ </nav>
+ <div class="utilities">
+  <button id="tour" class="textbtn" aria-label="自动游览" title="自动游览 · 空格" aria-pressed="false"><i><svg><use href="#i-play"/></svg></i><span>自动游览</span></button>
+  <button id="help" class="ic" title="操作说明与出处 · ?" aria-label="操作说明与出处" aria-haspopup="dialog"><svg><use href="#i-help"/></svg></button>
+ </div>
+</footer>
+<button id="reset" class="primary" aria-label="恢复默认视角"><svg><use href="#i-back"/></svg>复位</button>
+<div id="tip" role="status"></div><div role="status" class="sr" id="live"></div>
+<div id="loading"><span class="seal"><span>渝</span></span><strong>纸上重庆</strong><i></i></div>
+<dialog id="modal" aria-labelledby="modal-title">
+ <div class="modal-head">
+  <div><span id="kicker"></span><h2 id="modal-title"></h2></div>
+  <label id="searchline"><svg><use href="#i-glass"/></svg><input type="search" id="search" spellcheck="false" autocomplete="off" placeholder="搜区县或风物" aria-label="搜区县或风物"></label>
+  <button class="circle" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+ </div>
+ <div id="paper"></div>
+ <div class="modal-foot"><button id="credits" class="textbtn"><svg><use href="#i-help"/></svg>阅览说明</button><span id="legend"></span></div>
+</dialog>
+<script id="atlas" type="application/json">{"0":"assets/p0-62c322d46a12.webp","1":"assets/p1-e59225ca4537.webp","2":"assets/p2-dec532949b8b.webp","3":"assets/p3-33f7c1cd60a0.webp","4":"assets/p4-0167cd456486.webp","5":"assets/p5-d6039241e86f.webp","6":"assets/p6-02c38144c453.webp","7":"assets/p7-f2a3c5067e2c.webp","8":"assets/p8-66e848a23873.webp","9":"assets/p9-d4d446a041da.webp","10":"assets/p10-f57f82ba0793.webp","11":"assets/p11-5cea51496f34.webp","12":"assets/p12-af1968f58475.webp","13":"assets/p13-fd070b3be3fd.webp","14":"assets/p14-b3201f8f9e92.webp","15":"assets/p15-bfb931a43768.webp","16":"assets/p16-adcef65c845b.webp","17":"assets/p17-c762b5cc274b.webp","18":"assets/p18-f84bf5ef942b.webp","19":"assets/p19-0d0b6fdbbeff.webp","20":"assets/p20-bd303006a469.webp","21":"assets/p21-3e1e53e560c0.webp","22":"assets/p22-d17f9b8c3136.webp","23":"assets/p23-9daae901d1ba.webp","24":"assets/p24-41c4e30420af.webp","25":"assets/p25-3e30a8dbaecd.webp","26":"assets/p26-bbf94440e247.webp","27":"assets/p27-156e892f1437.webp","28":"assets/p28-468bd2ba6f26.webp","29":"assets/p29-ec565b8b01fe.webp","30":"assets/p30-0220d198e45a.webp","31":"assets/p31-cf4fb0c75cc3.webp","32":"assets/p32-f00d1a5d3b16.webp","33":"assets/p33-ef86e67298b1.webp","34":"assets/p34-5e6ab3099c7e.webp","35":"assets/p35-4dc2555a4f66.webp","36":"assets/p36-b7e3abadae7f.webp","pins":[[[0.4889,0.2368],[0.2441,0.2793],[0.6966,0.2137]],[[0.4986,0.3626],[0.7037,0.2373],[0.3185,0.3313]],[[0.5003,0.3548],[0.2923,0.2586],[0.7177,0.2763]],[[0.4998,0.3027],[0.7167,0.338],[0.2964,0.2874]],[[0.4926,0.3107],[0.2843,0.2671],[0.7135,0.3544]],[[0.5081,0.265],[0.2905,0.3528],[0.7152,0.3712]],[[0.492,0.2056],[0.6915,0.396],[0.2877,0.3351]],[[0.5073,0.3025],[0.2863,0.3671],[0.7142,0.3513]],[[0.485,0.2428],[0.2757,0.3603],[0.7131,0.3937]],[[0.5022,0.2485],[0.7273,0.3344],[0.2791,0.3823]],[[0.5125,0.2864],[0.2813,0.2983],[0.7173,0.3617]],[[0.4806,0.2669],[0.7101,0.2424],[0.2551,0.3768]],[[0.4974,0.2577],[0.2974,0.3605],[0.7081,0.3897]],[[0.4941,0.2883],[0.2705,0.3076],[0.7327,0.3523]],[[0.5054,0.325],[0.2935,0.2955],[0.7201,0.3198]],[[0.4948,0.2961],[0.2849,0.3044],[0.716,0.2985]],[[0.3,0.2282],[0.5073,0.3163],[0.7224,0.3201]],[[0.5013,0.2466],[0.2821,0.3167],[0.7167,0.3374]],[[0.5027,0.4287],[0.2954,0.2945],[0.7206,0.3557]],[[0.4961,0.3273],[0.2879,0.3852],[0.7213,0.2409]],[[0.501,0.2667],[0.7164,0.3317],[0.2805,0.3253]],[[0.4714,0.2124],[0.2932,0.3597],[0.7168,0.3578]],[[0.493,0.2992],[0.2861,0.3221],[0.7133,0.3881]],[[0.5079,0.2791],[0.2849,0.3664],[0.7216,0.3263]],[[0.5015,0.2717],[0.2678,0.2031],[0.7222,0.3987]],[[0.297,0.3683],[0.7112,0.2433],[0.5089,0.3102]],[[0.4841,0.2103],[0.2823,0.3484],[0.7097,0.3342]],[[0.4887,0.2563],[0.7175,0.2592],[0.279,0.3168]],[[0.5005,0.3542],[0.269,0.3033],[0.7436,0.3581]],[[0.2912,0.1998],[0.5003,0.3601],[0.7273,0.3119]],[[0.4842,0.3288],[0.2782,0.335],[0.7121,0.2483]],[[0.5009,0.2426],[0.2759,0.3432],[0.7226,0.3303]],[[0.4989,0.3169],[0.2687,0.2613],[0.7251,0.3906]],[[0.2812,0.3373],[0.4989,0.265],[0.724,0.3671]],[[0.5168,0.2202],[0.2779,0.3421],[0.7398,0.3592]],[[0.4937,0.2517],[0.2749,0.334],[0.7253,0.3396]],[[0.4963,0.3417],[0.2797,0.3192],[0.7191,0.3218]]],"cover":"assets/pcover-9e60ddda036f.webp","ncover":"assets/pncover-df795fecd775.webp","n0":"assets/pn0-d860642289fe.webp","n1":"assets/pn1-414a6f1af178.webp","n2":"assets/pn2-904c93e17114.webp","n3":"assets/pn3-21fb8c936769.webp","n4":"assets/pn4-46a6306bccfa.webp","n5":"assets/pn5-1f2f34dd1949.webp","n6":"assets/pn6-82e5dca60766.webp","n7":"assets/pn7-db65cfd1c0f0.webp","n8":"assets/pn8-971a95ba6009.webp","n9":"assets/pn9-144cc5a9046f.webp","n10":"assets/pn10-276e1f7a1c74.webp","n11":"assets/pn11-4dfa5d892d72.webp","n12":"assets/pn12-17de62ec88bc.webp","n13":"assets/pn13-657c307bc83a.webp","n14":"assets/pn14-4a26b6d38df0.webp","n15":"assets/pn15-e5a802c14e3d.webp","n16":"assets/pn16-6142435338ff.webp","n17":"assets/pn17-3faf7606a071.webp","n18":"assets/pn18-5834e2073302.webp","n19":"assets/pn19-8c4632616f75.webp","n20":"assets/pn20-0407bdcf9d36.webp","n21":"assets/pn21-43b1decbfa3d.webp","n22":"assets/pn22-ea6750a84ed0.webp","n23":"assets/pn23-c55f2e698dd6.webp","n24":"assets/pn24-4e750469cc1f.webp","n25":"assets/pn25-b59e2d8e4510.webp","n26":"assets/pn26-d0ba125e1266.webp","n27":"assets/pn27-064bda46b204.webp","n28":"assets/pn28-d3566f8fd98c.webp","n29":"assets/pn29-396d0017834d.webp","n30":"assets/pn30-ae99c25e036d.webp","n31":"assets/pn31-a369427a237c.webp","n32":"assets/pn32-c44f140251d4.webp","n33":"assets/pn33-9b3a8dbf7eae.webp","n34":"assets/pn34-909c0d0a97d5.webp","n35":"assets/pn35-6862ec04bc69.webp","n36":"assets/pn36-f14e4acd972a.webp"}</script><script src="assets/book-c55febeb1d0e.js" defer></script><script id="licenses" type="text/plain">纸上重庆 · 第三方许可 / Third-party notices
+
+Three.js r180 · https://threejs.org/
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Ma Shan Zheng · Subset embedded under the SIL Open Font License
+
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Noto Serif SC · Subset embedded under the SIL Open Font License
+
+Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+《渝水行舟》　纸上重庆原声
+
+卷一　两江之间　　　古筝散起，竹笛领句，二胡接答。
+卷二　巴渝人家　　　茶山的短句、织机的节奏、铜梁的锣鼓。
+卷三　江入三峡　　　在夔门一段，长句与成组的短拍相应。
+卷四　武陵深处　　　锣钹交替，花灯过后回到开篇的筝声。
+
+配乐为本书创作的器乐曲，由单音采样重新编奏。声部经过移调、校音、揉弦、滑音、包络、空间和混音处理。翻页、环境与互动音效采用程序合成。音乐借鉴川江号子一领众和的形式与秀山花灯的打击乐节奏。所听为艺术演绎，并非非遗曲目的现场录音。
+
+乐器采样　CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+古筝　Pufermufin 录音，sparklecatta-lang 切分的 13 个取样
+https://freesound.org/people/Pufermufin/sounds/396868/
+https://github.com/sparklecatta-lang/XSXB-Band-Samples/tree/4ce222ecff5f6f1e38470b1e8b22eb31b1a3a040/samples/guzheng
+
+竹笛　Hypnotriod，Flute Dizi C，6 个单音
+https://freesound.org/people/Hypnotriod/packs/21613/
+二胡　tarane468，Erhu，7 个单音
+https://freesound.org/people/tarane468/packs/26451/
+笛、二胡采用 Freesound 公开的 MP3 单音试听文件，音源索引参考 XSXB-Band。
+https://github.com/sparklecatta-lang/XSXB-Band/blob/main/docs/REALISM-SOURCES.md
+
+打击乐　Versilian Community Sample Library，Versilian Studios 及贡献者。取自 Gong 2、Clash Cymbals 1、Woodblock、Slit Drum，共 8 个单击音色。
+https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e
+
+所有单音的原始链接、使用文件和校验值列在源码 art/music/bank/origins.json。以上 CC0 说明仅对应音源素材。
+
+创作参考
+重庆市规划和自然资源局《重庆号子地图》
+https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202301/t20230106_11466437.html
+重庆市地方志办公室《秀山花灯》
+https://dfz.cq.gov.cn/zqlswh/msmf_417820/202311/t20231102_12512142.html
+</script></body></html>
